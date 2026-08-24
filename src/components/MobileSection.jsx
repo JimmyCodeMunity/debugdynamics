@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, ArrowRight, Wifi, CreditCard, Bell, RefreshCw } from 'lucide-react'
 import { Button } from './ui/button'
+import { SiAppstore, SiGoogleplay } from 'react-icons/si'
 
 const features = [
     { icon: Wifi, label: 'Offline-first architecture', desc: 'Works without internet — syncs automatically when back online.' },
@@ -84,12 +85,12 @@ export default function MobileSection() {
                     transition={{ duration: 0.5 }}
                     className="text-center mb-16 space-y-3"
                 >
-                    <span className="inline-block text-purple-400 text-sm font-semibold uppercase tracking-widest">
+                    <span className="inline-block text-pink-500 text-sm font-semibold uppercase tracking-widest">
                         Mobile Development
                     </span>
                     <h2 className="text-4xl sm:text-5xl font-bold">
                         Apps That Work{' '}
-                        <span className="text-purple-400">Everywhere</span>
+                        <span className="text-pink-400">Everywhere</span>
                     </h2>
                     <p className="text-[hsl(var(--muted-foreground))] max-w-2xl mx-auto text-lg">
                         Native and cross-platform mobile applications built for iOS and Android —
@@ -114,10 +115,10 @@ export default function MobileSection() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="p-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-purple-500/40 transition-colors"
+                                    className="p-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-pink-500/40 transition-colors"
                                 >
-                                    <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-3">
-                                        <Icon className="w-4 h-4 text-purple-400" />
+                                    <div className="w-9 h-9 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center mb-3">
+                                        <Icon className="w-4 h-4 text-pink-400" />
                                     </div>
                                     <h4 className="text-sm font-semibold mb-1">{label}</h4>
                                     <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">{desc}</p>
@@ -129,7 +130,7 @@ export default function MobileSection() {
                             <p className="text-xs text-[hsl(var(--muted-foreground))] uppercase tracking-widest mb-3">Tech Stack</p>
                             <div className="flex flex-wrap gap-2">
                                 {stack.map(t => (
-                                    <span key={t} className="text-xs px-3 py-1 rounded-full border border-purple-500/30 text-purple-400 bg-purple-500/06 font-medium">
+                                    <span key={t} className="text-xs px-3 py-1 rounded-full border border-pink-500/30 text-pink-400 bg-pink-500/06 font-medium">
                                         {t}
                                     </span>
                                 ))}
@@ -137,7 +138,7 @@ export default function MobileSection() {
                         </div>
 
                         <Link to="/contact">
-                            <Button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl gap-2 mt-2">
+                            <Button className="bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-xl gap-2 mt-2">
                                 Build Your Mobile App <ArrowRight className="w-4 h-4" />
                             </Button>
                         </Link>
@@ -152,7 +153,7 @@ export default function MobileSection() {
                         className="relative flex justify-center items-end gap-4 lg:order-2"
                     >
                         {/* Glow */}
-                        <div className="absolute inset-0 bg-purple-600/8 rounded-3xl blur-3xl" />
+                        <div className="absolute inset-0 bg-pink-600/8 rounded-3xl blur-3xl" />
 
                         {screens.map((screen, i) => (
                             <motion.div
@@ -202,7 +203,7 @@ export default function MobileSection() {
                         <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
                             {['App Store', 'Play Store'].map(store => (
                                 <div key={store} className="px-3 py-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[10px] font-semibold text-[hsl(var(--muted-foreground))] flex items-center gap-1.5">
-                                    <span>{store === 'App Store' ? '🍎' : '▶'}</span>
+                                    <span>{store === 'App Store' ? <SiAppstore /> : <SiGoogleplay />}</span>
                                     {store}
                                 </div>
                             ))}

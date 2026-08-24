@@ -1,47 +1,35 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Code2, Cloud, BrainCircuit, ArrowRight } from 'lucide-react'
-
-const services = [
-    {
-        icon: Code2,
-        color: '#1bbde4',
-        title: 'Custom Software Development',
-        description:
-            'We deliver software systems that drive efficiency, scale effortlessly, and produce measurable business impact. We understand your business, design the right solution, build with precision, and provide continuous support.',
-        features: ['Web & Mobile Apps', 'ERP & CRM Systems', 'API Integrations', 'Ongoing Support'],
-        link: '/services',
-        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80',
-    },
-    {
-        icon: Cloud,
-        color: '#a78bfa',
-        title: 'Cloud Infrastructure Setup',
-        description:
-            'Through strategic partnerships with top-tier cloud providers and a dependable reseller network, we deliver robust, future-proof systems. Seamless execution, continuous support, and measurable business impact.',
-        features: ['AWS / GCP / Azure', 'CI/CD Pipelines', 'Auto-scaling', '24/7 Monitoring'],
-        link: '/services',
-        image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80',
-    },
-    {
-        icon: BrainCircuit,
-        color: '#34d399',
-        title: 'AI-Powered Workflow Automation',
-        description:
-            'We transform businesses through AI-powered automation that drives efficiency, accuracy, and scalability. Intelligent systems that streamline operations, enhance customer experiences, and deliver actionable insights.',
-        features: ['Process Automation', 'AI Chatbots', 'Predictive Analytics', 'ML Integration'],
-        link: '/services',
-        image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80',
-    },
-]
+import { ArrowRight } from 'lucide-react'
+import { useFetch } from '@/hooks/useFetch'
+import { publicApi } from '@/lib/api'
+import { FALLBACK_SERVICES } from '@/lib/fallbackData'
+import { Spinner } from '@/components/ui/loader'
 
 const fadeUp = {
     hidden: { opacity: 0, y: 50 },
     visible: (i) => ({
         opacity: 1, y: 0,
-        transition: { duration: 0.65, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }
+        transition: { duration: 0.65, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] },
     }),
+}
+
+// Skeleton card shown while loading
+function SkeletonCard() {
+    return (
+        <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] overflow-hidden animate-pulse">
+            <div className="h-48 bg-[hsl(var(--muted))]" />
+            <div className="p-6 space-y-3">
+                <div className="h-5 w-3/4 bg-[hsl(var(--muted))] rounded" />
+                <div className="h-3 w-full bg-[hsl(var(--muted))] rounded" />
+                <div className="h-3 w-5/6 bg-[hsl(var(--muted))] rounded" />
+                <div className="flex gap-2 pt-2">
+                    {[1, 2, 3].map(i => <div key={i} className="h-6 w-20 bg-[hsl(var(--muted))] rounded-full" />)}
+                </div>
+            </div>
+        </div>
+    )
 }
 
 export default function ServicesSection() {
@@ -49,10 +37,20 @@ export default function ServicesSection() {
     const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
     const headerY = useTransform(scrollYProgress, [0, 0.3], [40, 0])
     const headerOp = useTransform(scrollYProgress, [0, 0.2], [0, 1])
+
+    // Fetch first 3 published services; fall back to first 3 from static data
+    const { data: services, loading } = useFetch(
+        publicApi.getServices,
+        FALLBACK_SERVICES
+    )
+
+    // Show max 3 on the homepage
+    const displayed = (services || []).slice(0, 3)
+
     return (
         <section ref={ref} className="py-24 px-4">
             <div className="max-w-6xl mx-auto">
-                {/* Header with scroll-driven motion */}
+                {/* Header */}
                 <motion.div
                     style={{ y: headerY, opacity: headerOp }}
                     className="text-center mb-16 space-y-4"
@@ -69,11 +67,11 @@ export default function ServicesSection() {
 
                 {/* Cards */}
                 <div className="grid md:grid-cols-3 gap-8">
-                    {services.map((service, i) => {
-                        const Icon = service.icon
-                        return (
+                    {loading
+                        ? [1, 2, 3].map(i => <SkeletonCard key={i} />)
+                        : displayed.map((service, i) => (
                             <motion.div
-                                key={service.title}
+                                key={service._id || service.slug}
                                 custom={i}
                                 initial="hidden"
                                 whileInView="visible"
@@ -81,7 +79,7 @@ export default function ServicesSection() {
                                 variants={fadeUp}
                                 className="group relative rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                             >
-                                {/* Service image */}
+                                {/* Image */}
                                 <div className="relative h-48 overflow-hidden">
                                     <img
                                         src={service.image}
@@ -91,26 +89,26 @@ export default function ServicesSection() {
                                     <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--card))] via-transparent to-transparent" />
                                     {/* Icon badge */}
                                     <div
-                                        className="absolute bottom-4 left-5 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg"
-                                        style={{ backgroundColor: service.color + '22', border: `1px solid ${service.color}44` }}
+                                        className="absolute bottom-4 left-5 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg text-2xl"
+                                        style={{ backgroundColor: (service.color || '#1bbde4') + '22', border: `1px solid ${(service.color || '#1bbde4')}44` }}
                                     >
-                                        <Icon className="w-6 h-6" style={{ color: service.color }} />
+                                        {service.icon || '⚙️'}
                                     </div>
                                 </div>
 
                                 <div className="p-6 space-y-4">
                                     <h3 className="text-xl font-bold">{service.title}</h3>
-                                    <p className="text-[hsl(var(--muted-foreground))] text-sm leading-relaxed">
-                                        {service.description}
+                                    <p className="text-[hsl(var(--muted-foreground))] text-sm leading-relaxed line-clamp-3">
+                                        {service.shortDesc || service.description}
                                     </p>
 
-                                    {/* Feature pills */}
+                                    {/* Feature pills — first 4 */}
                                     <div className="flex flex-wrap gap-2">
-                                        {service.features.map(f => (
+                                        {(service.features || []).slice(0, 4).map(f => (
                                             <span
                                                 key={f}
                                                 className="text-xs px-2.5 py-1 rounded-full border font-medium"
-                                                style={{ borderColor: service.color + '50', color: service.color }}
+                                                style={{ borderColor: (service.color || '#1bbde4') + '50', color: service.color || '#1bbde4' }}
                                             >
                                                 {f}
                                             </span>
@@ -118,9 +116,9 @@ export default function ServicesSection() {
                                     </div>
 
                                     <Link
-                                        to={service.link}
+                                        to="/services"
                                         className="inline-flex items-center gap-1 text-sm font-semibold mt-2 group/link"
-                                        style={{ color: service.color }}
+                                        style={{ color: service.color || '#1bbde4' }}
                                     >
                                         Learn more
                                         <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
@@ -130,11 +128,11 @@ export default function ServicesSection() {
                                 {/* Bottom accent line */}
                                 <div
                                     className="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-500"
-                                    style={{ background: `linear-gradient(to right, ${service.color}, transparent)` }}
+                                    style={{ background: `linear-gradient(to right, ${service.color || '#1bbde4'}, transparent)` }}
                                 />
                             </motion.div>
-                        )
-                    })}
+                        ))
+                    }
                 </div>
 
                 <motion.div

@@ -5,6 +5,7 @@ import { Mail, Phone, MapPin, Clock, Send, MessageSquare } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FaWhatsapp } from 'react-icons/fa'
+import { publicApi } from '@/lib/api'
 
 const contactInfo = [
     {
@@ -71,11 +72,15 @@ export default function Contact() {
             return
         }
         setLoading(true)
-        // Simulate submission — replace with your actual API call
-        await new Promise(r => setTimeout(r, 1500))
-        setLoading(false)
-        toast.success('Message sent! We\'ll get back to you within 24 hours.')
-        setForm({ name: '', email: '', phone: '', company: '', service: '', budget: '', message: '' })
+        try {
+            await publicApi.submitContact(form)
+            toast.success("Message sent! We'll get back to you within 24 hours.")
+            setForm({ name: '', email: '', phone: '', company: '', service: '', budget: '', message: '' })
+        } catch (e) {
+            toast.error(e.message || 'Failed to send message. Please try again.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -323,7 +328,7 @@ export default function Contact() {
                                     type="submit"
                                     size="lg"
                                     disabled={loading}
-                                    className="w-full bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-semibold rounded-xl gap-2"
+                                    className="w-full bg-pink-500 hover:bg-pink-400 text-slate-950 font-semibold rounded-xl gap-2"
                                 >
                                     {loading ? (
                                         <>

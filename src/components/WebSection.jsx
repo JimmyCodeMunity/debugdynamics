@@ -65,7 +65,7 @@ export default function WebSection() {
                             {/* Page mockup */}
                             <div className="relative">
                                 <img
-                                    src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=85"
+                                    src="./images/image.png"
                                     alt="Web development mockup"
                                     className="w-full h-64 object-cover object-top"
                                 />
