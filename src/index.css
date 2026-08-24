@@ -3,6 +3,8 @@
 @import "tailwindcss";
 @import "tailwindcss-animated";
 
+@custom-variant dark (&:is(.dark *));
+
 /* ─── Theme tokens (shadcn/ui convention) ─── */
 @layer base {
   :root {
@@ -80,11 +82,16 @@
     font-family: var(--font-sans);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   h1,
@@ -95,5 +102,55 @@
   h6 {
     color: hsl(var(--foreground));
     font-weight: 600;
+  }
+
+  /* Select dropdowns match theme */
+  select option {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* ─── Marquee animations ─── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+  to   { transform: translateX(0); }
+}
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+}
+@keyframes marquee-vertical-reverse {
+  from { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+  to   { transform: translateY(0); }
+}
+
+.animate-marquee                  { animation: marquee var(--duration, 40s) linear infinite; }
+.animate-marquee-reverse          { animation: marquee-reverse var(--duration, 40s) linear infinite; }
+.animate-marquee-vertical         { animation: marquee-vertical var(--duration, 40s) linear infinite; }
+.animate-marquee-vertical-reverse { animation: marquee-vertical-reverse var(--duration, 40s) linear infinite; }
+
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
   }
 }

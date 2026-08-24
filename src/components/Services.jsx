@@ -163,7 +163,7 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }) {
 
             {/* Text */}
             <div className="relative z-10 flex flex-col gap-2">
-                <h3 className="font-semibold text-[14px] text-[hsl(var(--primary))] tracking-tight dark:text-white">
+                <h3 className="font-semibold text-[14px] tracking-tight dark:text-white">
                     {item.title}
                 </h3>
                 <p className="text-[12.5px] text-zinc-500 leading-relaxed dark:text-white/40">

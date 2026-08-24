@@ -512,7 +512,7 @@ const MagicBento = ({
             padding: 0.5rem;
           }
           
-          @media (min-width: 1280px) {
+          @media (min-width: 600px) {
             .card-responsive {
               grid-template-columns: repeat(2, 1fr);
             }

@@ -3,9 +3,11 @@ import { createBrowserRouter } from 'react-router-dom'
 import RootLayout from '@/layouts/RootLayout'
 import NotFound from '@/pages/NotFound'
 
-// Lazy load every page — the Suspense in RootLayout shows PageLoader automatically
 const Home = lazy(() => import('@/pages/Home'))
 const About = lazy(() => import('@/pages/About'))
+const Services = lazy(() => import('@/pages/Services'))
+const Products = lazy(() => import('@/pages/Products'))
+const Contact = lazy(() => import('@/pages/Contact'))
 
 export const router = createBrowserRouter([
     {
@@ -14,7 +16,9 @@ export const router = createBrowserRouter([
         children: [
             { index: true, element: <Home /> },
             { path: 'about', element: <About /> },
-            // 🔧 Add more routes here
+            { path: 'services', element: <Services /> },
+            { path: 'products', element: <Products /> },
+            { path: 'contact', element: <Contact /> },
         ],
     },
     { path: '*', element: <NotFound /> },
