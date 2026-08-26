@@ -100,7 +100,7 @@ export default function Hero() {
             {/* Content */}
             <motion.div
                 style={{ y: textY, opacity: opac }}
-                className="relative z-10 max-w-5xl mx-auto px-4 text-center flex flex-col items-center gap-8"
+                className="relative z-10 max-w-5xl md:mt-0 mt-32 mx-auto px-4 text-center flex flex-col items-center gap-8"
             >
                 <motion.div variants={container} initial="hidden" animate="visible" className="flex flex-col items-center gap-8">
                     {/* Eyebrow */}
