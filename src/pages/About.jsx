@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { CheckCircle2, Target, Eye, Heart, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CTASection from '@/components/CTASection'
+import { OurProcess } from './Services'
 
 const values = [
     {
@@ -27,12 +28,12 @@ const values = [
 
 const team = [
     {
-        name: 'Moses K.',
+        name: 'Victor.',
         role: 'CEO & Lead Architect',
         image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80',
     },
     {
-        name: 'Aisha M.',
+        name: 'Jimmy.',
         role: 'Head of Engineering',
         image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?w=300&q=80',
     },
@@ -159,7 +160,7 @@ export default function About() {
                             ))}
                         </ul>
                         <Link to="/contact">
-                            <Button className="bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-semibold rounded-xl gap-2 mt-2">
+                            <Button className="bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-white font-semibold rounded-xl gap-2 mt-2">
                                 Work With Us <ArrowRight className="w-4 h-4" />
                             </Button>
                         </Link>
@@ -242,6 +243,9 @@ export default function About() {
                     </div>
                 </div>
             </section>
+
+            {/* our process */}
+            <OurProcess />
 
             <CTASection />
         </div>

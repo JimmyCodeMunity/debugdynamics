@@ -98,13 +98,13 @@ function ReviewCard({ avatar, name, username, role, rating, body }) {
 
             {/* Author */}
             <div className="flex items-center gap-3 pt-2 border-t border-[hsl(var(--border))]">
-                <img
+                {/* <img
                     src={avatar}
                     alt={name}
                     width={36}
                     height={36}
                     className="rounded-full border border-[hsl(var(--border))]"
-                />
+                /> */}
                 <div className="min-w-0">
                     <figcaption className="text-sm font-semibold truncate">{name}</figcaption>
                     <p className="text-xs text-[hsl(193,82%,50%)] truncate">{role}</p>

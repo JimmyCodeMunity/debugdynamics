@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Code2Icon, DatabaseArrowUp, HelpCircle, HomeIcon, PenIcon, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CTASection from '@/components/CTASection'
 import { useFetch } from '@/hooks/useFetch'
@@ -10,11 +10,11 @@ import { getServiceIcon } from '@/lib/serviceIcons'
 
 // ── Process steps — always static ───────────────────────────────────────────
 const process = [
-    { step: '01', title: 'Discovery', description: 'We deep-dive into your business, goals, and pain points to fully understand what needs to be built.' },
-    { step: '02', title: 'Design', description: 'Our team designs architecture, UI/UX wireframes, and a detailed technical specification.' },
-    { step: '03', title: 'Build', description: 'We develop with precision using agile sprints, with regular demos and your feedback at every stage.' },
-    { step: '04', title: 'Deploy', description: 'We launch your system with full testing, training, and a seamless go-live transition plan.' },
-    { step: '05', title: 'Support', description: 'Post-launch, we stay with you — monitoring, updating, and scaling as your business grows.' },
+    { step: <Search />, title: 'Discovery', description: 'We deep-dive into your business, goals, and pain points to fully understand what needs to be built.' },
+    { step: <PenIcon />, title: 'Design', description: 'Our team designs architecture, UI/UX wireframes, and a detailed technical specification.' },
+    { step: <Code2Icon />, title: 'Build', description: 'We develop with precision using agile sprints, with regular demos and your feedback at every stage.' },
+    { step: <DatabaseArrowUp />, title: 'Deploy', description: 'We launch your system with full testing, training, and a seamless go-live transition plan.' },
+    { step: <HelpCircle />, title: 'Support', description: 'Post-launch, we stay with you — monitoring, updating, and scaling as your business grows.' },
 ]
 
 // ── Skeleton ─────────────────────────────────────────────────────────────────
@@ -35,8 +35,41 @@ function ServiceSkeleton({ isEven }) {
     )
 }
 
+export const OurProcess = () => {
+    return (
+        <section className="py-20 px-4 bg-[hsl(var(--muted)/0.3)]">
+            <div className="max-w-6xl mx-auto">
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                    className="text-center mb-14 space-y-3">
+                    <span className="inline-block text-[hsl(193,82%,50%)] text-sm font-semibold uppercase tracking-widest">How We Work</span>
+                    <h2 className="text-4xl font-bold">Our Process</h2>
+                    <p className="text-[hsl(var(--muted-foreground))] max-w-xl mx-auto">
+                        A proven, structured approach that ensures your project is delivered on time, on budget, and beyond expectations.
+                    </p>
+                </motion.div>
+                <div className="relative">
+                    <div className="hidden lg:block absolute top-10 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-[hsl(193,82%,50%,0.4)] to-transparent" />
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                        {process.map((step, i) => (
+                            <motion.div key={step.step} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }} transition={{ delay: i * 0.12 }} className="relative text-center space-y-3">
+                                <div className="w-20 h-20 rounded-2xl bg-[hsl(var(--card))] border-2 border-[hsl(193,82%,50%,0.3)] flex items-center justify-center mx-auto text-2xl font-bold text-[hsl(193,82%,50%)]">
+                                    {step.step}
+                                </div>
+                                <h3 className="font-bold">{step.title}</h3>
+                                <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">{step.description}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
 export default function Services() {
     const { data: services, loading } = useFetch(publicApi.getServices, FALLBACK_SERVICES)
+
 
     return (
         <div className="pt-24">
@@ -108,7 +141,7 @@ export default function Services() {
                                             ))}
                                         </ul>
                                         <Link to="/contact">
-                                            <Button className="rounded-xl gap-2 font-semibold mt-2 text-slate-950" style={{ backgroundColor: color }}>
+                                            <Button className="rounded-xl gap-2 font-semibold mt-2 text-slate-950 text-white" style={{ backgroundColor: color }}>
                                                 Get a Quote <ArrowRight className="w-4 h-4" />
                                             </Button>
                                         </Link>
@@ -121,33 +154,8 @@ export default function Services() {
             </section>
 
             {/* ── Process ── */}
-            <section className="py-20 px-4 bg-[hsl(var(--muted)/0.3)]">
-                <div className="max-w-6xl mx-auto">
-                    <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                        className="text-center mb-14 space-y-3">
-                        <span className="inline-block text-[hsl(193,82%,50%)] text-sm font-semibold uppercase tracking-widest">How We Work</span>
-                        <h2 className="text-4xl font-bold">Our Process</h2>
-                        <p className="text-[hsl(var(--muted-foreground))] max-w-xl mx-auto">
-                            A proven, structured approach that ensures your project is delivered on time, on budget, and beyond expectations.
-                        </p>
-                    </motion.div>
-                    <div className="relative">
-                        <div className="hidden lg:block absolute top-10 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-[hsl(193,82%,50%,0.4)] to-transparent" />
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
-                            {process.map((step, i) => (
-                                <motion.div key={step.step} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }} transition={{ delay: i * 0.12 }} className="relative text-center space-y-3">
-                                    <div className="w-20 h-20 rounded-2xl bg-[hsl(var(--card))] border-2 border-[hsl(193,82%,50%,0.3)] flex items-center justify-center mx-auto text-2xl font-bold text-[hsl(193,82%,50%)]">
-                                        {step.step}
-                                    </div>
-                                    <h3 className="font-bold">{step.title}</h3>
-                                    <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">{step.description}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <OurProcess />
+
 
             <CTASection />
         </div>

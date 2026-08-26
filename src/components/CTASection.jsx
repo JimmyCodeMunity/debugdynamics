@@ -43,7 +43,7 @@ export default function CTASection() {
 
                         <div className="flex flex-wrap items-center justify-center gap-4">
                             <Link to="/contact">
-                                <Button size="lg" className="bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-semibold h-12 px-8 rounded-xl gap-2">
+                                <Button size="lg" className="bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-white font-semibold h-12 px-8 rounded-xl gap-2">
                                     Start a Project
                                     <ArrowRight className="w-4 h-4" />
                                 </Button>

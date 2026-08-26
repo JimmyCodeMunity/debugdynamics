@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
 import { MenuIcon, X } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import InquiryModal from './InquiryModal'
 
 const links = [
     { to: '/', label: 'Home', end: true },
@@ -16,6 +17,7 @@ const links = [
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
+    const [open, setOpen] = useState(false)
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -44,7 +46,7 @@ export default function Navbar() {
                         <div className="w-8 h-8 rounded-lg bg-[hsl(193,82%,50%)] flex items-center justify-center">
                             <span className="text-slate-950 font-bold text-sm">DD</span>
                         </div>
-                        <span className="text-base font-semibold text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors">
+                        <span className="text-base font-semibold  hover:text-[hsl(var(--primary))] transition-colors">
                             Debug Dynamics
                         </span>
                     </Link>
@@ -72,11 +74,13 @@ export default function Navbar() {
 
                     <div className="hidden md:flex items-center gap-2">
                         <ThemeToggle />
-                        <Link to="/contact">
-                            <Button className="h-9 rounded-xl bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-semibold text-sm px-4">
-                                Get Started
-                            </Button>
-                        </Link>
+
+                        <Button
+                            onClick={() => setOpen(true)}
+                            className="h-9 rounded-xl bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-white font-semibold text-sm px-4">
+                            Start Project
+                        </Button>
+
                     </div>
 
                     {/* Mobile menu toggle */}
@@ -113,14 +117,18 @@ export default function Navbar() {
                                 {label}
                             </NavLink>
                         ))}
-                        <Link to="/contact" onClick={() => setMenuOpen(false)}>
-                            <Button className="w-full mt-2 bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-semibold">
-                                Get Started
-                            </Button>
-                        </Link>
+
+                        <Button
+                            onClick={() => setOpen(true)}
+                            className="w-full mt-2 bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-semibold">
+                            Start Project
+                        </Button>
+
+
                     </nav>
                 )}
             </header>
+            {open && <InquiryModal onClose={() => setOpen(false)} />}
         </div>
     )
 }

@@ -3,6 +3,7 @@ import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { Button } from './ui/button'
+import InquiryModal from './InquiryModal'
 
 // ── Rotating words ──────────────────────────────────────────────────────────
 const rotatingWords = [
@@ -63,6 +64,7 @@ export default function Hero() {
     const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
     const textY = useTransform(scrollYProgress, [0, 1], ['0%', '15%'])
     const opac = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+    const [open, setOpen] = useState(false)
 
     return (
         <section ref={ref} className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
@@ -133,13 +135,15 @@ export default function Hero() {
 
                     {/* CTAs */}
                     <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-4">
-                        <Link to="/contact">
-                            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-                                <Button size="lg" className="bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-bold h-13 px-9 rounded-xl gap-2 shadow-lg shadow-[hsl(193,82%,50%,0.3)]">
-                                    Get Started <ArrowRight className="w-4 h-4" />
-                                </Button>
-                            </motion.div>
-                        </Link>
+
+                        <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                            <Button
+                                onClick={() => setOpen(true)}
+                                size="lg" className="bg-[hsl(193,82%,50%)] hover:bg-[hsl(193,82%,42%)] text-slate-950 font-bold h-13 px-9 rounded-xl gap-2 shadow-lg shadow-[hsl(193,82%,50%,0.3)]">
+                                Get Started <ArrowRight className="w-4 h-4" />
+                            </Button>
+                        </motion.div>
+
                         <Link to="/services">
                             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
                                 <Button size="lg" variant="outline" className="border-white/25 text-white hover:bg-white/10 hover:border-white/50 h-13 px-9 rounded-xl">
@@ -181,14 +185,15 @@ export default function Hero() {
             </motion.div>
 
             {/* Scroll indicator */}
-            <motion.div
+            {/* <motion.div
                 animate={{ y: [0, 9, 0], opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 2, repeat: Infinity }}
                 className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-slate-400 flex flex-col items-center gap-1"
             >
                 <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
                 <ChevronDown className="w-4 h-4" />
-            </motion.div>
+            </motion.div> */}
+            {open && <InquiryModal onClose={() => setOpen(false)} />}
         </section>
     )
 }

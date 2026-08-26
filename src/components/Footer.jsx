@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { FaFacebook, FaXTwitter, FaLinkedin, FaInstagram } from 'react-icons/fa6'
+import { useFetch } from '@/hooks/useFetch'
+import { publicApi } from '@/lib/api'
+import { FALLBACK_SERVICES } from '@/lib/fallbackData'
 
 const quickLinks = [
     { to: '/', label: 'Home' },
@@ -26,6 +29,11 @@ const socials = [
 ]
 
 export default function Footer() {
+    const { data: services, loading } = useFetch(
+        publicApi.getServices,
+        FALLBACK_SERVICES
+    )
+    console.log("services", services)
     return (
         <footer className="bg-slate-950 text-slate-400 pt-16 pb-8 px-4 mt-0">
             <div className="max-w-6xl mx-auto">
@@ -73,20 +81,25 @@ export default function Footer() {
                         </ul>
                     </div>
 
+
                     {/* Services */}
                     <div className="space-y-4">
                         <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Services</h3>
                         <ul className="space-y-2.5">
-                            {serviceLinks.map(({ to, label }) => (
-                                <li key={label}>
-                                    <Link
-                                        to={to}
-                                        className="text-sm hover:text-[hsl(193,82%,50%)] transition-colors"
-                                    >
-                                        {label}
-                                    </Link>
-                                </li>
-                            ))}
+                            {
+                                services.slice(0, 6).map((service) => {
+                                    return (
+                                        <li key={service?.title}>
+                                            <Link
+                                                to="/services"
+                                                className="text-sm hover:text-[hsl(193,82%,50%)] transition-colors"
+                                            >
+                                                {service?.title}
+                                            </Link>
+                                        </li>
+                                    )
+                                })
+                            }
                         </ul>
                     </div>
 

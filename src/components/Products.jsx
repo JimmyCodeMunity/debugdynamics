@@ -106,7 +106,7 @@ export default function ProductsSection() {
                                     <Link to="/contact">
                                         <Button
                                             className="rounded-xl gap-2 font-semibold mt-2"
-                                            style={{ backgroundColor: product.color || '#1bbde4', color: '#0f172a' }}
+                                            style={{ backgroundColor: product.color || '#1bbde4', color: '#ffffff' }}
                                         >
                                             Request a Demo <ArrowRight className="w-4 h-4" />
                                         </Button>

@@ -8,7 +8,7 @@ const features = [
     { icon: Wifi, label: 'Offline-first architecture', desc: 'Works without internet — syncs automatically when back online.' },
     { icon: CreditCard, label: 'M-Pesa & payment SDKs', desc: 'STK Push, C2B, B2C — natively integrated into every app we build.' },
     { icon: Bell, label: 'Push notifications', desc: 'Real-time alerts for orders, payments, HR updates, and more.' },
-    { icon: RefreshCw, label: 'Cross-platform (React Native)', desc: 'One codebase, two stores — iOS App Store and Google Play.' },
+    { icon: RefreshCw, label: 'Cross-platform', desc: 'One codebase, two stores — iOS App Store and Google Play.' },
 ]
 
 const stack = ['React Native', 'Flutter', 'iOS (Swift)', 'Android', 'Firebase', 'M-Pesa SDK']
